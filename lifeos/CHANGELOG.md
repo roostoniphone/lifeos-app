@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0
+
+Everyday life: calendar, tasks and reminders.
+
+- Calendar: your iCloud calendars, both ways. By week or month, with tasks, birthdays and Home Assistant calendars alongside.
+- Tasks, projects and chores that repeat, by when they are due. Tasks can wait for other tasks and have steps.
+- Reminders on your phone, once each. A notification opens the thing it is about.
+- Today shows the real day: both adults' events, what is due, and what needs attention. Each of you can reorder or hide parts.
+- Find anything, or add it by typing, for example "dentist Tuesday 3pm".
+- People: birthdays, phone numbers and notes.
+- Trash keeps what you throw away for 30 days.
+- Home Assistant automations can add, finish and read tasks with a key of their own.
+- Download everything as one readable file.
+
+After the update, calendars you connected in 0.2.0 fill in by themselves. They start as yours alone; share them under Settings, Calendars.
+
+No new permissions.
+
 ## 0.2.0
 
 Connections, ahead of the calendar and tasks in 0.3.0.

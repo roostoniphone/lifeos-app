@@ -35,16 +35,93 @@ Both come through Home Assistant.
 
 Your phone needs the Home Assistant app, with notifications allowed.
 
+A task with a date reminds the person it belongs to at 8:00 that day; a task for anyone reminds both of you. Events only remind you if you ask for it on the event's page, because your iPhone already does. The same page offers a **Morning briefing** and **Hide titles**, which sends "LifeOS reminder" instead of what it is about.
+
 ## iCloud calendars
 
-Each of you connects your own. In this version LifeOS only checks that the connection works; events arrive in 0.3.0.
+Each of you connects your own.
 
-1. **iPhone, Calendar:** choose **Calendars**, **Add Calendar**, and make an empty iCloud calendar called **LifeOS Test**.
-2. **account.apple.com, Sign-In and Security, App-Specific Passwords:** make one called LifeOS.
-3. **LifeOS from the sidebar, Settings, Calendars:** enter your Apple Account email and that password. Never enter your Apple Account password.
-4. **Same page:** choose **Run the check**. It uses only LifeOS Test and removes what it made.
+1. **account.apple.com, Sign-In and Security, App-Specific Passwords:** make one called LifeOS.
+2. **LifeOS from the sidebar, Settings, Calendars:** enter your Apple Account email and that password. Never enter your Apple Account password.
+3. **Same page, Your calendars:** open a calendar to share it with the other adult, to say whose events it holds, or to hide it. New calendars start as yours alone.
+
+Events added in LifeOS appear on your iPhone, and the other way round. LifeOS looks every 5 minutes and whenever you open the calendar.
+
+- **Changed in both places:** LifeOS shows both versions and asks which to keep.
+- **Events with guests** can only be changed in Apple's Calendar app, so no invitations go out by accident.
+- **Repeating events:** change one date or all of them. Dates you changed or took out stay when the series moves or gets a last date. A different way of repeating starts the series afresh, and LifeOS warns you first. "This and all following" isn't there yet.
+- **"Calendar disconnected":** Apple no longer accepts the password. Make a new one and enter it on the same page. Until then LifeOS shows its last copy.
 
 LifeOS keeps the password encrypted and sends it only to iCloud's calendar servers. To cancel it, delete it at account.apple.com. Changing your Apple Account password cancels it too.
+
+If events don't arrive, make an empty iCloud calendar called **LifeOS Test** and run the check at the bottom of the same page. It uses only that calendar and removes what it made.
+
+## Automations
+
+Optional. Home Assistant can add tasks, finish them and read today's list. Only this part of LifeOS needs YAML.
+
+1. **LifeOS, Settings, Automations** (owner): make a key and copy it. The same page shows LifeOS's address inside Home Assistant.
+2. **File editor, `secrets.yaml`:** add this line, with your key after the word Bearer.
+
+   ```yaml
+   lifeos_key: "Bearer lifeos_YOUR_KEY"
+   ```
+3. **File editor, `configuration.yaml`:** add this at the end, with your address in both places. If the file already has `rest_command:`, put the two entries under it instead.
+
+   ```yaml
+   rest_command:
+     lifeos_add_task:
+       url: "http://YOUR-ADDRESS:8080/api/v1/tasks"
+       method: post
+       content_type: "application/json"
+       headers:
+         authorization: !secret lifeos_key
+       payload: >-
+         {{ {'title': title, 'due': due | default(''), 'assignee': assignee | default(''), 'source': source | default('')} | to_json }}
+     lifeos_finish_task:
+       url: "http://YOUR-ADDRESS:8080/api/v1/tasks/{{ id }}/complete"
+       method: post
+       headers:
+         authorization: !secret lifeos_key
+   ```
+4. **Home Assistant, Tools (Developer Tools before 2026.8), YAML:** choose **Check configuration**, then **Restart**. Later changes only need **RESTful command** under the reload list.
+5. **Settings, Automations, Create automation, Edit in YAML:** paste this and change the sensor.
+
+   ```yaml
+   alias: Task when the washing machine is done
+   triggers:
+     - trigger: state
+       entity_id: binary_sensor.washing_machine
+       from: "on"
+       to: "off"
+   actions:
+     - action: rest_command.lifeos_add_task
+       data:
+         title: Move the laundry
+         due: today
+         source: laundry
+   mode: single
+   ```
+
+- `due` is empty, `today`, `tomorrow`, `2026-12-31` or `2026-12-31 15:30`.
+- `assignee` is a LifeOS user name or first name. Empty means anyone.
+- `source` stops doubles: while a task with the same source is open, nothing is added.
+
+**React to LifeOS:** switch on **When a task is due or finished** on the same page. Automations can then use these events. Everyone who can log in to Home Assistant could see those titles; private things are never sent.
+
+```yaml
+alias: Say when a task is due
+triggers:
+  - trigger: event
+    event_type: lifeos_task_due        # or lifeos_task_completed
+actions:
+  - action: notify.persistent_notification
+    data:
+      message: "{{ trigger.event.data.title }} is due"
+mode: queued
+```
+
+If a key may have leaked, delete it on that page. It stops working at once. Restoring a backup also ends every key.
 
 ## Backups
 
@@ -55,6 +132,8 @@ LifeOS backs up every night at 3:15, encrypted, and keeps 14 days, 8 weeks and 1
 
 Home Assistant's own backups also contain an encrypted copy of LifeOS.
 
+**Take your data with you:** the same page has **Download everything**, one readable file for the owner. It isn't encrypted. Use it to read or move your data, not as a backup: LifeOS can't restore from it.
+
 ## Restore
 
 **Go back to an earlier day:** LifeOS, Settings, Backups, **Go back to an earlier backup**.
@@ -64,6 +143,8 @@ Home Assistant's own backups also contain an encrypted copy of LifeOS.
 1. Install Home Assistant and LifeOS, and connect the same network folder.
 2. Open LifeOS and choose **Restore from a backup**.
 3. Pick a backup and enter the key from your Recovery Kit.
+
+After any restore, calendars and Home Assistant automations stay off until you enter the calendar password again and make new keys. That way nothing old is sent to your iPhones. Calendar changes you make after the restore are kept, and go out once you reconnect.
 
 If you set up a new household by mistake first, choose the same backup folder. The old backups stay there, marked **different key**, and can still be restored with the old key.
 
