@@ -1,7 +1,7 @@
 name: LifeOS
-version: "0.0.1"
+version: "0.1.0"
 slug: lifeos
-description: Private household operating system (device test version)
+description: Private household operating system for two adults
 url: https://github.com/roostoniphone/lifeos-app
 image: ghcr.io/roostoniphone/lifeos
 arch:
@@ -18,6 +18,15 @@ panel_icon: mdi:home-heart
 panel_admin: true
 ports:
   8080/tcp: 80
+# Network folders added in Home Assistant with usage "Share". Backups go to a LifeOS folder inside the one you choose.
+map:
+  - type: share
+    read_only: false
+# Home Assistant's own backups get an encrypted copy, never the plain database or its keys.
+backup_pre: lifeos snapshot
+backup_exclude:
+  - live/*
+  - keys/*
 watchdog: http://[HOST]:[PORT:8099]/healthz
 options:
   lan_hostnames:

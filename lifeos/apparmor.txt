@@ -3,13 +3,15 @@
 profile lifeos flags=(attach_disconnected,mediate_deleted) {
   #include <abstractions/base>
 
-  # Start as root only to take ownership of /data, then switch to an ordinary user.
+  # Start as root only to take ownership of /data, then switch to an ordinary user. That user keeps dac_override,
+  # because Home Assistant connects network folders as root's.
   capability chown,
   capability dac_override,
   capability fowner,
   # The launcher stays root and must pass "stop" on to LifeOS.
   capability kill,
   capability setgid,
+  capability setpcap,
   capability setuid,
 
   network inet stream,
@@ -36,6 +38,10 @@ profile lifeos flags=(attach_disconnected,mediate_deleted) {
   /data/** rwk,
   /tmp/ rw,
   /tmp/** rwk,
+  /share/ r,
+  /share/*/ r,
+  /share/*/LifeOS/ rw,
+  /share/*/LifeOS/** rw,
   /dev/null rw,
   /dev/tty rw,
 }
