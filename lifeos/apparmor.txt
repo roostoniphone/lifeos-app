@@ -1,0 +1,41 @@
+#include <tunables/global>
+
+profile lifeos flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # Start as root only to take ownership of /data, then switch to an ordinary user.
+  capability chown,
+  capability dac_override,
+  capability fowner,
+  # The launcher stays root and must pass "stop" on to LifeOS.
+  capability kill,
+  capability setgid,
+  capability setuid,
+
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network netlink raw,
+  signal,
+
+  # The program and its system libraries: read and run, never change.
+  /entry.sh rix,
+  /{,usr/}{,s}bin/** mrix,
+  /{,usr/}lib/** mr,
+  /usr/local/** mrix,
+  /app/** mr,
+  /etc/** r,
+  /usr/share/** r,
+  @{PROC}/** r,
+  /sys/fs/cgroup/** r,
+  /sys/devices/system/** r,
+
+  # The only places it can write.
+  /data/ rw,
+  /data/** rwk,
+  /tmp/ rw,
+  /tmp/** rwk,
+  /dev/null rw,
+  /dev/tty rw,
+}

@@ -1,0 +1,6 @@
+configuration:
+  lan_hostnames:
+    name: Home network names
+    description: Names you use to open LifeOS directly in a browser. It ignores any other name. Your Home Assistant host's own address always works.
+network:
+  8080/tcp: Direct browser access on your home network. Clear it to switch this off.

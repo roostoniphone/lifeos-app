@@ -1,0 +1,27 @@
+name: LifeOS
+version: "0.0.1"
+slug: lifeos
+description: Private household operating system (device test version)
+url: https://github.com/roostoniphone/lifeos-app
+image: ghcr.io/roostoniphone/lifeos
+arch:
+  - amd64
+  - aarch64
+stage: experimental
+homeassistant: "2026.4.0"
+init: false
+ingress: true
+ingress_port: 8099
+panel_title: LifeOS
+panel_icon: mdi:home-heart
+# Home Assistant hides LifeOS from everyone who isn't an administrator, and blocks them.
+panel_admin: true
+ports:
+  8080/tcp: 80
+watchdog: http://[HOST]:[PORT:8099]/healthz
+options:
+  lan_hostnames:
+    - lifeos.home.arpa
+schema:
+  lan_hostnames:
+    - str
