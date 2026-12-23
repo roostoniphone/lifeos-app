@@ -1,5 +1,5 @@
 name: LifeOS
-version: "0.1.0"
+version: "0.2.0"
 slug: lifeos
 description: Private household operating system for two adults
 url: https://github.com/roostoniphone/lifeos-app
@@ -10,6 +10,9 @@ arch:
 stage: experimental
 homeassistant: "2026.4.0"
 init: false
+# For weather, calendars and phone notifications. Home Assistant offers Apps no narrower permission than this one;
+# LifeOS keeps to a short fixed list of what it asks for.
+homeassistant_api: true
 ingress: true
 ingress_port: 8099
 panel_title: LifeOS

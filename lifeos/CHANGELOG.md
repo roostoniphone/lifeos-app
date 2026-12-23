@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+Connections, ahead of the calendar and tasks in 0.3.0.
+
+- Weather on Today, from a place Home Assistant knows.
+- Notifications: each adult chooses their own phone and can send a test.
+- iCloud calendars: connect with an app-specific password, and check that everything LifeOS needs works.
+
+New permission: LifeOS can now talk to Home Assistant. Home Assistant offers Apps only one level, which allows everything. LifeOS limits itself to reading weather and calendars, listing phones, sending notifications to a chosen phone and announcing its own tasks.
+
+LifeOS now also connects to iCloud's calendar servers, only after one of you connects an account.
+
 ## 0.1.0
 
 The foundation. Replaces the device test page.

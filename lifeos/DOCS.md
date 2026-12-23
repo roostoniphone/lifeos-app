@@ -26,6 +26,26 @@ Any other Home Assistant login is refused until you link it here.
 
 This address uses plain HTTP, so other devices on your Wi-Fi could read what is sent. Never forward it through your router. Away from home, use the Home Assistant app.
 
+## Weather and notifications
+
+Both come through Home Assistant.
+
+1. **LifeOS, Settings, Weather** (owner): choose the place Today shows.
+2. **LifeOS, Settings, Notifications** (each of you): choose your own phone, save, then choose **Send a test notification** and tap it.
+
+Your phone needs the Home Assistant app, with notifications allowed.
+
+## iCloud calendars
+
+Each of you connects your own. In this version LifeOS only checks that the connection works; events arrive in 0.3.0.
+
+1. **iPhone, Calendar:** choose **Calendars**, **Add Calendar**, and make an empty iCloud calendar called **LifeOS Test**.
+2. **account.apple.com, Sign-In and Security, App-Specific Passwords:** make one called LifeOS.
+3. **LifeOS from the sidebar, Settings, Calendars:** enter your Apple Account email and that password. Never enter your Apple Account password.
+4. **Same page:** choose **Run the check**. It uses only LifeOS Test and removes what it made.
+
+LifeOS keeps the password encrypted and sends it only to iCloud's calendar servers. To cancel it, delete it at account.apple.com. Changing your Apple Account password cancels it too.
+
 ## Backups
 
 1. **Home Assistant, Settings, System, Storage:** choose **Add network storage**. Pick a folder on your NAS and set **Usage** to **Share**.
