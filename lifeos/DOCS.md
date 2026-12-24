@@ -90,6 +90,8 @@ Your phone needs the Home Assistant app, with notifications allowed.
 
 A task with a date reminds the person it belongs to at 8:00 that day; a task for anyone reminds both of you. Events only remind you if you ask for it on the event's page, because your iPhone already does. The same page offers a **Morning briefing** and **Hide titles**, which sends "LifeOS reminder" instead of what it is about.
 
+**Money** on the same page: at 8:00 your phone says "Something in Money is due" when a bill you pay yourself is due that day or the next, or "Something in Money needs a look". Choose whether it may name the bill, or say nothing. Amounts are never sent.
+
 ## iCloud calendars
 
 Each of you connects your own.
@@ -131,6 +133,23 @@ LifeOS reads your banks every 6 hours. **Check now** reads them sooner, and the 
 - **Pending:** purchases are taken off at once. Deposits only count when they have arrived.
 - **Private accounts** are left out of every shared number, and the other adult never sees that there is one.
 - **"Wants you to sign in again":** do that at SimpleFIN. LifeOS goes on by itself.
+
+### Planning from payday to payday
+
+Choose **Plan until payday** in Money. It asks for your paydays, bills and cushion, and you can stop and go on later.
+
+- **Available until payday** is what is in the accounts you spend from, less card purchases that aren't paid for yet, bills still to come before payday, and your cushion. Tap it to see how it adds up. Money that is only expected or pending is never counted.
+- **The line** below it shows what comes in and goes out, day by day.
+- **Paychecks:** each bill belongs to the last paycheck before it is due. Move it to another by dragging or with **Paid from** on its page. Plan groceries and other spending, savings, or extra for a card in the same place. After the next payday, close the last one and choose whether what is left comes along.
+- **Bills:** add them yourself, or take LifeOS's suggestions from charges that keep coming back. A bill counts as paid when its charge arrives. If LifeOS can't tell, open the bill and choose the charge or **Paid another way**. If you paid only a part, the rest stays to pay. A mistake can be taken back on the same page.
+- **Cards:** a purchase lowers what is available on the day you make it, so paying the card doesn't lower it again. Add each card's payment as a bill to have its date in the line. What a card owed before you began is an old balance; plan extra payments for it.
+- **Funds** put money aside for something, or for a bill that comes once a year. LifeOS says how much each paycheck should add. It never moves money: you make the transfer. If a bill's fund is kept in savings, Money says how much to move back before the bill is due.
+- **What if** compares a change with the plan. Nothing changes until you choose **Apply**.
+- **Worth a look** tells you about a higher price, a double charge, a renewal within 14 days, a bill that wasn't charged, a subscription that charges after it ended, and a bank that went quiet.
+
+Bills and paydays also show on Today, in the calendar and in Find, only while Money is unlocked. The plan is shared; only accounts can be private. **Transactions** can be downloaded for a spreadsheet at the bottom of their list.
+
+Keep your current budgeting app until the numbers here have been right for a whole pay cycle.
 
 To cancel, choose **Disconnect SimpleFIN** and delete the connection at SimpleFIN too. Your accounts and transactions stay.
 
@@ -210,7 +229,7 @@ LifeOS backs up every night at 3:15, encrypted, and keeps 14 days, 8 weeks and 1
 
 Home Assistant's own backups also contain an encrypted copy of LifeOS.
 
-**Take your data with you:** the same page has **Download everything**, one readable file for the owner, with accounts and transactions. It isn't encrypted. Use it to read or move your data, not as a backup: LifeOS can't restore from it.
+**Take your data with you:** the same page has **Download everything**, one readable file for the owner, with accounts, transactions, bills and paydays. It isn't encrypted. Use it to read or move your data, not as a backup: LifeOS can't restore from it.
 
 ## Restore
 

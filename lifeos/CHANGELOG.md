@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.0
+
+Money, part two: from payday to payday.
+
+- **Available until payday** in one sentence, with the sum one tap away and a line of what comes in and goes out.
+- Paydays: weekly, every two weeks, twice a month or monthly, moved for weekends and bank holidays.
+- Bills, subscriptions and card payments, with suggestions from your transactions. Charges are recognized when they arrive.
+- Paychecks: which one pays what, planned spending, savings, and closing one when it is over.
+- Funds for things you save up for.
+- **What if**: see what a change does before you make it.
+- **Worth a look**: higher prices, double charges, renewals, bills that weren't charged.
+- Bills and paydays on Today, in the calendar and in Find, only while Money is unlocked.
+- A notification at 8:00 when something is due. It says no amounts, and names the bill only if you want that.
+- Transactions as a CSV file for a spreadsheet.
+- The calendar opens faster.
+- Fixed: the other adult could tell from a transfer that a private account exists. Its name and balance were never shown.
+- Fixed: steps that an automation adds at the same moment keep their order.
+
+No new permissions.
+
 ## 0.4.0
 
 Money, part one: what you have and where it goes. Planning each paycheck follows in 0.5.0.
