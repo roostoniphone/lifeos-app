@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.0
+
+Documents and contacts.
+
+- **Documents**: photos, PDFs and any other file up to 50 MB, from the camera, your photos or Files. They need the PIN in the sidebar, and HTTPS at LifeOS's own address, like Money.
+- Every file is encrypted before it reaches the disk, and is part of your backups.
+- Find looks inside PDFs, and inside scans and photos too. The words are read on your own computer.
+- PDFs and photos open inside LifeOS. Any file can be downloaded, and shared from a phone.
+- A document can end. LifeOS makes the task to renew it, 30 days before or whenever you choose, and keeps earlier editions.
+- **Contacts**: family, friends and companies, with numbers, addresses, what you talked about, and a task to follow up.
+- Files on tasks, projects, people and contacts.
+- **Download everything** is now a ZIP with your files in it.
+
+No new permissions. The first backup after the update takes longer once you have added files.
+
 ## 0.5.0
 
 Money, part two: from payday to payday.

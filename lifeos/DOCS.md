@@ -153,6 +153,24 @@ Keep your current budgeting app until the numbers here have been right for a who
 
 To cancel, choose **Disconnect SimpleFIN** and delete the connection at SimpleFIN too. Your accounts and transactions stay.
 
+## Documents
+
+**Add:** open **Documents** and choose +, or **Add files** on a task, project, person or contact. On a phone you can take a photo, or pick several from Photos or Files. For papers with several pages, scan them in the iPhone's Files app first (the three dots, **Scan Documents**), which makes one PDF.
+
+**Who sees it:** both of you, unless you tick **Only I see this**. In the sidebar Documents asks for the PIN. At LifeOS's own address it opens once HTTPS is on.
+
+**Find looks inside:** LifeOS reads PDFs, and recognizes the words in scans and photos on your own computer. It recognizes 100 pages for each document at most, and stops at a page with so many large photos that it would take too much memory. Handwriting and blurry photos often can't be read. Dates it finds are only offered, never filled in.
+
+**When something ends:** enter the day under **Ends**. LifeOS makes a task 30 days before, or whenever you choose. When the new one arrives, choose **Add a newer one**: the task is done, and the old one stays below.
+
+**How it is kept:** each file is encrypted before it reaches the disk. The names, notes and the words found in a file are in LifeOS's database, which isn't encrypted on the disk itself, like everything else LifeOS knows. Backups are encrypted as a whole.
+
+## Contacts
+
+Under **People**, below your family: relatives, friends, and companies such as your plumber or vet. **Write down a call** keeps what was said, for which project, and can make a task to follow up. Birthdays of contacts appear in the calendar.
+
+Please don't write passwords, or numbers such as a Social Security number, into notes.
+
 ## Automations
 
 Optional. Home Assistant can add tasks, finish them and read today's list. Only this part of LifeOS needs YAML.
@@ -229,7 +247,7 @@ LifeOS backs up every night at 3:15, encrypted, and keeps 14 days, 8 weeks and 1
 
 Home Assistant's own backups also contain an encrypted copy of LifeOS.
 
-**Take your data with you:** the same page has **Download everything**, one readable file for the owner, with accounts, transactions, bills and paydays. It isn't encrypted. Use it to read or move your data, not as a backup: LifeOS can't restore from it.
+**Take your data with you:** the same page has **Download everything**, one ZIP file for the owner, with accounts, transactions, bills, paydays, contacts, and your files as they were. It isn't encrypted. Use it to read or move your data, not as a backup: LifeOS can't restore from it.
 
 ## Restore
 
