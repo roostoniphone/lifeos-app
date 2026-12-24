@@ -2,5 +2,12 @@ configuration:
   lan_hostnames:
     name: Home network names
     description: Names you use to open LifeOS directly in a browser. It ignores any other name. Your Home Assistant host's own address always works.
+  certfile:
+    name: Certificate file
+    description: For HTTPS. The file's name in Home Assistant's ssl folder, usually fullchain.pem. Leave it empty to stay on plain HTTP.
+  keyfile:
+    name: Private key file
+    description: The matching key in the same folder. LifeOS uses privkey.pem if this is empty.
 network:
   8080/tcp: Direct browser access on your home network. Clear it to switch this off.
+  8443/tcp: The same over HTTPS. Enter 443 once you have a certificate.

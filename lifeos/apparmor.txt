@@ -42,6 +42,9 @@ profile lifeos flags=(attach_disconnected,mediate_deleted) {
   /share/*/ r,
   /share/*/LifeOS/ rw,
   /share/*/LifeOS/** rw,
+  # The HTTPS certificate: read only.
+  /ssl/ r,
+  /ssl/** r,
   /dev/null rw,
   /dev/tty rw,
 }

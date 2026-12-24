@@ -24,7 +24,60 @@ Any other Home Assistant login is refused until you link it here.
 2. **Your local DNS (such as Pi-hole):** point `lifeos.home.arpa` at the Home Assistant computer.
 3. **Any browser at home:** open `http://lifeos.home.arpa` and sign in.
 
-This address uses plain HTTP, so other devices on your Wi-Fi could read what is sent. Never forward it through your router. Away from home, use the Home Assistant app.
+This address uses plain HTTP, so other devices on your Wi-Fi could read what is sent. Money stays closed there until you set up [HTTPS at home](#https-at-home). Never forward it through your router. Away from home, use the Home Assistant app.
+
+## HTTPS at home
+
+Optional, but Money only opens at the direct address once this is on. The sidebar needs none of it.
+
+You need a domain you own. LifeOS gets one new name below it, such as `lifeos.example.com`. Your email, website and every other record stay as they are, and nothing is opened to the internet.
+
+The certificate must be renewed by itself every few weeks, which takes a key that can change DNS records. These steps hand only the `lifeos` name to a separate free service, deSEC, so that its key can't touch the rest of your domain.
+
+1. **desec.io, Create Account:** choose **Configure your own domain** and enter `lifeos.example.com`. deSEC then shows its nameservers.
+2. **Your domain's DNS page (GoDaddy: Domain Portfolio, your domain, DNS, Add New Record):** add one record of type **NS** for each of those nameservers, with the name `lifeos`. Leave everything else alone. It can take up to 48 hours, usually far less.
+3. **desec.io, Token Management:** create a token. Set its maximum unused period to 120 days.
+4. **Home Assistant, Settings, Apps:** install **Let's Encrypt**. On its **Configuration** tab:
+   - Under **Network**, clear port 80. LifeOS already uses it, and this method doesn't need it.
+   - Choose **Edit in YAML** and enter this with your own name, email and token:
+
+     ```yaml
+     domains:
+       - lifeos.example.com
+     email: you@example.com
+     certfile: fullchain.pem
+     keyfile: privkey.pem
+     challenge: dns
+     dns:
+       provider: dns-desec
+       desec_token: YOUR_TOKEN
+       dns_multi_nameservers: "1.1.1.1,8.8.8.8"
+     ```
+   - If you already have a certificate in Home Assistant, give these two files other names.
+5. **Same App:** start it. After a minute or two its **Log** tab says the certificate was saved, and it stops.
+6. **Your local DNS (such as Pi-hole):** point `lifeos.example.com` at the Home Assistant computer. Keep `lifeos.home.arpa`; it will lead to the new address.
+7. **LifeOS's page in Home Assistant, Configuration:** choose **Show unused optional configuration options**. Enter `fullchain.pem` as **Certificate file** and `privkey.pem` as **Private key file**. Under **Network**, enter `443` for HTTPS. Save and restart LifeOS.
+8. **Settings, Automations, Create automation, Edit in YAML:** this renews it. Most nights it finds nothing to do.
+
+   ```yaml
+   alias: Renew the LifeOS certificate
+   triggers:
+     - trigger: time
+       at: "03:40:00"
+   actions:
+     - action: hassio.app_start
+       data:
+         app: core_letsencrypt
+   mode: single
+   ```
+9. **Each phone and computer:** open `https://lifeos.example.com` and sign in once. If LifeOS is on your Home Screen, add it again from there.
+
+LifeOS notices a renewed certificate by itself. If one isn't renewed in time, the owner sees it on Today two weeks before it ends. **Settings, Direct address** shows how things stand.
+
+- **To undo it:** clear **Certificate file** and restart LifeOS. Then delete the NS records and the automation.
+- **"Port is already allocated":** another App uses 443. Enter `8443` instead and open `https://lifeos.example.com:8443`.
+- **A phone can't find the address:** in its Wi-Fi settings for your home network, turn off **Limit IP Address Tracking**. That feature skips your local DNS.
+- **Without deSEC:** the Let's Encrypt App can also use GoDaddy directly. That key can change every record of every domain in your account, email included, so it isn't recommended.
 
 ## Weather and notifications
 
@@ -55,6 +108,31 @@ Events added in LifeOS appear on your iPhone, and the other way round. LifeOS lo
 LifeOS keeps the password encrypted and sends it only to iCloud's calendar servers. To cancel it, delete it at account.apple.com. Changing your Apple Account password cancels it too.
 
 If events don't arrive, make an empty iCloud calendar called **LifeOS Test** and run the check at the bottom of the same page. It uses only that calendar and removes what it made.
+
+## Money
+
+LifeOS only reads. It can't move money, and your bank logins never enter it. Money asks for your PIN in the sidebar and opens at the direct address only over [HTTPS](#https-at-home).
+
+**Your banks, through SimpleFIN** (about $15 a year):
+
+1. **beta-bridge.simplefin.org:** sign in and connect your banks there.
+2. **Same site:** make a setup token for a new app and name it LifeOS.
+3. **LifeOS from the sidebar, Settings, Banks:** paste the token. It works once.
+4. **Same page, Found at your banks:** add the accounts you want, and say what kind each is and whether both of you see it. Only you see the others.
+
+LifeOS reads your banks every 6 hours. **Check now** reads them sooner, and the count below it shows how many of the 12 reads in the last 24 hours are used. The first day uses more, because LifeOS also reads your history. Most banks send new figures to SimpleFIN only once a day.
+
+**A bank SimpleFIN doesn't know:** choose **Upload a statement** in Money. CSV and OFX (also QFX) files are the most exact. PDF works when the statement has real text, not a scanned picture. You see every line before anything is saved, LifeOS says whether a PDF adds up, and what is already there isn't added twice. Any upload can be undone on the account's page. The file itself isn't kept.
+
+**By hand:** add an account, then its transactions, or enter the balance now and then.
+
+- **Categories:** choose one in the list, and LifeOS offers to always use it for that name. Rules and categories are under **Categories and rules**.
+- **Transfers** between your own accounts, such as paying a card, count as neither income nor spending. If LifeOS isn't sure, it asks.
+- **Pending:** purchases are taken off at once. Deposits only count when they have arrived.
+- **Private accounts** are left out of every shared number, and the other adult never sees that there is one.
+- **"Wants you to sign in again":** do that at SimpleFIN. LifeOS goes on by itself.
+
+To cancel, choose **Disconnect SimpleFIN** and delete the connection at SimpleFIN too. Your accounts and transactions stay.
 
 ## Automations
 
@@ -132,7 +210,7 @@ LifeOS backs up every night at 3:15, encrypted, and keeps 14 days, 8 weeks and 1
 
 Home Assistant's own backups also contain an encrypted copy of LifeOS.
 
-**Take your data with you:** the same page has **Download everything**, one readable file for the owner. It isn't encrypted. Use it to read or move your data, not as a backup: LifeOS can't restore from it.
+**Take your data with you:** the same page has **Download everything**, one readable file for the owner, with accounts and transactions. It isn't encrypted. Use it to read or move your data, not as a backup: LifeOS can't restore from it.
 
 ## Restore
 
@@ -144,7 +222,7 @@ Home Assistant's own backups also contain an encrypted copy of LifeOS.
 2. Open LifeOS and choose **Restore from a backup**.
 3. Pick a backup and enter the key from your Recovery Kit.
 
-After any restore, calendars and Home Assistant automations stay off until you enter the calendar password again and make new keys. That way nothing old is sent to your iPhones. Calendar changes you make after the restore are kept, and go out once you reconnect.
+After any restore, calendars, banks and Home Assistant automations stay off until you enter the calendar password again, let the banks go on under Settings, Banks, and make new keys. That way nothing old is sent to your iPhones. Calendar changes you make after the restore are kept, and go out once you reconnect.
 
 If you set up a new household by mistake first, choose the same backup folder. The old backups stay there, marked **different key**, and can still be restored with the old key.
 

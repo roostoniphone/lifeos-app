@@ -1,5 +1,5 @@
 name: LifeOS
-version: "0.3.0"
+version: "0.4.0"
 slug: lifeos
 description: Private household operating system for two adults
 url: https://github.com/roostoniphone/lifeos-app
@@ -21,10 +21,15 @@ panel_icon: mdi:home-heart
 panel_admin: true
 ports:
   8080/tcp: 80
+  # Closed until you set up HTTPS, because another App may already use 443. See DOCS.md.
+  8443/tcp: null
 # Network folders added in Home Assistant with usage "Share". Backups go to a LifeOS folder inside the one you choose.
 map:
   - type: share
     read_only: false
+  # Only to read the HTTPS certificate, if you set one up.
+  - type: ssl
+    read_only: true
 # Home Assistant's own backups get an encrypted copy, never the plain database or its keys.
 backup_pre: lifeos snapshot
 backup_exclude:
@@ -37,3 +42,5 @@ options:
 schema:
   lan_hostnames:
     - str
+  certfile: str?
+  keyfile: str?

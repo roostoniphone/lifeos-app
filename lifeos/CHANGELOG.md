@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0
+
+Money, part one: what you have and where it goes. Planning each paycheck follows in 0.5.0.
+
+- Banks through SimpleFIN: balances and transactions, read every 6 hours or when you choose **Check now**. LifeOS can't move money and never sees a bank login.
+- Statements: upload CSV, OFX, QFX or PDF files. Look first, then save, and undo if it was wrong.
+- Accounts and transactions by hand, for cash or anything else.
+- Categories with one tap, and rules that remember them. Split one payment into parts.
+- Payments between your own accounts aren't counted as spending.
+- An account can be private to one of you.
+- HTTPS at the direct address, with a name of your own. Money opens there only over HTTPS.
+
+New permission: LifeOS can read Home Assistant's `ssl` folder, which holds certificates. It only uses the two files you name, and needs them only for HTTPS at the direct address.
+
+LifeOS now also connects to SimpleFIN, only after one of you connects it.
+
 ## 0.3.0
 
 Everyday life: calendar, tasks and reminders.
