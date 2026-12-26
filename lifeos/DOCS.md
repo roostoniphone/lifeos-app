@@ -183,6 +183,36 @@ To cancel, choose **Disconnect SimpleFIN** and delete the connection at SimpleFI
 
 **Photos and manuals** added to a car or appliance open without the PIN. Everything else, such as the title or the insurance card, stays in Documents.
 
+## Pets
+
+**Add:** open **Pets** and choose +. A name and the kind of animal are enough.
+
+**Medicine:** enter how often and at what times. Each dose is a task, and **Given** on the pet's page or the task itself ticks it off, with the time and who gave it. If the other person already gave it, LifeOS says so. A new time counts for the same dose, so today's isn't asked for twice. Enter how much is left and when to buy more, and LifeOS counts down with each dose. LifeOS keeps to what you enter; it doesn't know what is right for your pet, so ask your vet.
+
+**Vaccinations** have the day they were given and the day they end. A task comes 30 days before. **Food or supplies:** enter how long a pack lasts and when you opened it, and a task comes before it runs out.
+
+**Vet visits:** choose **A visit in the calendar** to put one in the calendar. Once it is over, the page offers to add it to the history.
+
+A pet that is no longer there keeps its page and history, and nothing is due anymore.
+
+## Kids
+
+Add a child under **People** with the role Child, and open **Kids**. Each school year, team, class or camp is one activity: when it runs, the day to sign up by, who runs it, what to bring, and what it costs. LifeOS makes a task before the sign-up day. **Next season** starts a new one with the same list.
+
+Only the two of you see these pages. A task about a child or an activity never reaches Home Assistant, neither its events nor an automation key, and the message on your phone says "Something for the kids" without a name. Such a task can't repeat. A repeating chore can, but Home Assistant sees its title, so leave names out of it. The title of a calendar event does appear in its reminder, as with every event.
+
+## Knowledge base
+
+**Write a note:** open **Knowledge base** and choose +, or **Write a note** on a car, appliance, pet, person or project. **Heading**, **List** and **Steps to tick** change the line you are in. Two stars on each side make a word **bold**, and a web address becomes a link. Photos and files are added on the note's page; photos and manuals open there without the PIN.
+
+**Steps** can be ticked on the page itself. **Untick all** starts them again, for something you do each year.
+
+**Changes:** the last 30 versions stay under **Earlier**. If the other person saved while you were writing, LifeOS shows theirs next to yours before anything is replaced.
+
+**No passwords:** LifeOS asks before it saves something that looks like a password, a card or an ID number. A note opens without the PIN, and the database isn't encrypted on the disk itself. Keep those in your password manager, and write down where to find them. Once you take such a text out of a note, its line goes from the versions under **Earlier** as well, and the rest of them stays. Backups made before then still hold it.
+
+**Who sees it:** both of you, unless you tick **Only I see this**. Files you added to a private note are private too.
+
 ## Contacts
 
 Under **People**, below your family: relatives, friends, and companies such as your plumber or vet. **Write down a call** keeps what was said, for which project, and can make a task to follow up. Birthdays of contacts appear in the calendar.

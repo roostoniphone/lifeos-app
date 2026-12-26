@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0
+
+Pets, kids and the knowledge base.
+
+- **Pets**: medicine at set times with one tap for a dose, and who gave it. Vaccinations, food and supplies, grooming, vet visits, papers and costs on one page for each pet.
+- LifeOS makes a task before a medicine or the food runs out, and 30 days before a vaccination ends.
+- **Kids**: school, sports, lessons and camps for each child, with the sign-up day, what to bring, who runs it and what it costs. **Next season** takes the list along.
+- Only the two adults see these pages. A task about a child is never passed on to Home Assistant, and the message on your phone says only "Something for the kids".
+- **Knowledge base**: paint colors, sizes, how to shut the water off, where things are. With steps to tick, tags, photos and files, and a link to the car, appliance or person it is about.
+- What a note said before stays under **Earlier** and can be brought back. If you both change a note at once, nobody's text is lost.
+- A note that looks as if it holds a password, a card or an ID number asks first, and suggests your password manager.
+- An event in the calendar can be about a pet or an activity. LifeOS keeps that to itself; iCloud never gets it.
+- Find looks in pets, activities and notes. The download of everything has them too.
+
+No new permissions.
+
 ## 0.7.0
 
 Cars and the house.
