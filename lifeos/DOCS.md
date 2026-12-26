@@ -165,6 +165,24 @@ To cancel, choose **Disconnect SimpleFIN** and delete the connection at SimpleFI
 
 **How it is kept:** each file is encrypted before it reaches the disk. The names, notes and the words found in a file are in LifeOS's database, which isn't encrypted on the disk itself, like everything else LifeOS knows. Backups are encrypted as a whole.
 
+## Cars and the house
+
+**Add:** open **Vehicles** or **House** and choose +. A name is enough to start; plate, VIN, serial number, dates and facts such as the tire size can follow at any time under **Change**.
+
+**What it needs:** choose **What is usual** for a list to tick, or **Add what it needs** for something of your own. The intervals on the list are typical ones, so check your manual. Something can come round by date, by miles, or by both, whichever comes first. LifeOS makes a task when it is time. Until you enter when it was last done, dates count from today, and what goes only by miles waits.
+
+**When it was done:** tick the task, or choose **Something was done** on the page. One visit can settle several things. The next time counts from there. Opening a finished task again moves its line in the history to the trash, where it stays for 30 days.
+
+**Mileage:** type it under **Enter the mileage**, or let Home Assistant tell it: on the car's page, open **From Home Assistant** and choose the sensor. LifeOS looks every six hours and keeps one reading a day. If a reading doesn't fit what is known, it is left out and the page says so. If your car also reports its last service, LifeOS asks whether to add it to the history, and which of the things on your list it was. Your own automations in Home Assistant stay as they are.
+
+**A level in percent**, such as the oil life or a furnace filter, can make something due too: tick **Also watch a level in Home Assistant** when you add what it needs.
+
+**Papers with an end:** enter the days for registration, inspection, insurance and warranty. A task comes 30 days before. Choose the line on the page to enter the next date, which also finishes the task.
+
+**Costs** show only while Money is open. Enter them with the work, or open a transaction and choose **What was it for?** A payment and the work it paid for count once when you connect them. A paid invoice and a payment of the same amount for the same thing count once by themselves. A payment from an account only one of you sees isn't counted for the other.
+
+**Photos and manuals** added to a car or appliance open without the PIN. Everything else, such as the title or the insurance card, stays in Documents.
+
 ## Contacts
 
 Under **People**, below your family: relatives, friends, and companies such as your plumber or vet. **Write down a call** keeps what was said, for which project, and can make a task to follow up. Birthdays of contacts appear in the calendar.

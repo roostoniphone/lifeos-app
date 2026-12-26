@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.0
+
+Cars and the house.
+
+- **Vehicles**: one page for each car with what it needs, what was done, its mileage, papers and photos, and what it costs.
+- **House**: the same for appliances, the furnace, the roof and whatever else you look after, by place or by kind.
+- What comes round can go by date, by miles, by a level that Home Assistant knows, or by whichever comes first. A list of what is usual helps you start; nothing on it is chosen for you.
+- Mileage from Home Assistant, if you choose the sensor. A service your car reports is offered for the history, never added by itself.
+- Registration, inspection, insurance and warranties: a task 30 days before each one ends.
+- **The year ahead**: everything cars and the house need until next year, and about what it will cost.
+- Estimates and invoices, budgets for projects, and a page of work for each company.
+- **What was it for?** on a transaction: a car, an appliance, a person or a project. Costs only show while Money is open.
+- Photos and manuals kept with a car or appliance open without the PIN. All other documents still need it.
+- Tasks and reminders say which car they are about.
+- Fixed: an upload that was under way when the PIN ran out had to be started again.
+- Fixed: More still said "Coming in Phase 4" next to Documents.
+
+No new permissions. LifeOS only reads Home Assistant's sensors and changes nothing there.
+
 ## 0.6.0
 
 Documents and contacts.
